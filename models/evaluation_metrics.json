@@ -1,0 +1,478 @@
+{
+  "categories": [
+    "Assessment",
+    "Attendance",
+    "Schedule",
+    "Technical"
+  ],
+  "team_mapping": {
+    "Technical": "IT Support",
+    "Attendance": "Attendance Coordinator",
+    "Assessment": "Assessment Team",
+    "Schedule": "Academic Coordinator"
+  },
+  "manual_review_threshold": 0.6,
+  "max_sequence_length": 40,
+  "vocab_size": 393,
+  "dataset_summary": {
+    "total_tickets": 240,
+    "missing_values": {
+      "ticket_id": 0,
+      "message": 0,
+      "category": 0,
+      "split": 0
+    },
+    "duplicate_messages": 0,
+    "category_counts": {
+      "Assessment": 60,
+      "Attendance": 60,
+      "Schedule": 60,
+      "Technical": 60
+    },
+    "split_counts": {
+      "train": 160,
+      "test": 48,
+      "validation": 32
+    }
+  },
+  "selected_model_key": "logreg",
+  "selected_model_name": "TF-IDF + Logistic Regression",
+  "selected_test_confusions": [
+    {
+      "actual": "Assessment",
+      "predicted": "Technical",
+      "count": 1
+    },
+    {
+      "actual": "Attendance",
+      "predicted": "Schedule",
+      "count": 1
+    }
+  ],
+  "models": {
+    "logreg": {
+      "display_name": "TF-IDF + Logistic Regression",
+      "short_name": "Logistic Regression",
+      "type": "Classical ML Baseline",
+      "validation": {
+        "accuracy": 0.9688,
+        "macro_f1": 0.9686,
+        "confusion_matrix": [
+          [
+            8,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "classification_report": {
+          "Assessment": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "Attendance": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "Schedule": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Technical": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 8.0
+          },
+          "accuracy": 0.96875,
+          "macro avg": {
+            "precision": 0.9722222222222222,
+            "recall": 0.96875,
+            "f1-score": 0.9686274509803922,
+            "support": 32.0
+          },
+          "weighted avg": {
+            "precision": 0.9722222222222222,
+            "recall": 0.96875,
+            "f1-score": 0.9686274509803922,
+            "support": 32.0
+          }
+        },
+        "flagged_for_review": 8,
+        "total_samples": 32
+      },
+      "test": {
+        "accuracy": 0.9583,
+        "macro_f1": 0.9583,
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            11,
+            1,
+            0
+          ],
+          [
+            0,
+            0,
+            12,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "classification_report": {
+          "Assessment": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 12.0
+          },
+          "Attendance": {
+            "precision": 1.0,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9565217391304348,
+            "support": 12.0
+          },
+          "Schedule": {
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1-score": 0.96,
+            "support": 12.0
+          },
+          "Technical": {
+            "precision": 0.9230769230769231,
+            "recall": 1.0,
+            "f1-score": 0.96,
+            "support": 12.0
+          },
+          "accuracy": 0.9583333333333334,
+          "macro avg": {
+            "precision": 0.9615384615384617,
+            "recall": 0.9583333333333333,
+            "f1-score": 0.9582608695652174,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.9615384615384617,
+            "recall": 0.9583333333333334,
+            "f1-score": 0.9582608695652173,
+            "support": 48.0
+          }
+        },
+        "flagged_for_review": 20,
+        "total_samples": 48
+      },
+      "test_errors": [
+        {
+          "ticket_id": "T030",
+          "message": "I could not reach training on time because of a college class",
+          "actual": "Attendance",
+          "predicted": "Schedule",
+          "confidence": 0.6007
+        },
+        {
+          "ticket_id": "T212",
+          "message": "I need guidance on completing an unfinished test",
+          "actual": "Assessment",
+          "predicted": "Technical",
+          "confidence": 0.3236
+        }
+      ]
+    },
+    "gru": {
+      "display_name": "Embedding + GRU (32 units)",
+      "short_name": "GRU (32 units)",
+      "type": "Deep Learning (NumPy BPTT)",
+      "validation": {
+        "accuracy": 0.875,
+        "macro_f1": 0.8715,
+        "confusion_matrix": [
+          [
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            5,
+            1,
+            2
+          ],
+          [
+            0,
+            0,
+            8,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            8
+          ]
+        ],
+        "classification_report": {
+          "Assessment": {
+            "precision": 1.0,
+            "recall": 0.875,
+            "f1-score": 0.9333333333333333,
+            "support": 8.0
+          },
+          "Attendance": {
+            "precision": 1.0,
+            "recall": 0.625,
+            "f1-score": 0.7692307692307693,
+            "support": 8.0
+          },
+          "Schedule": {
+            "precision": 0.8888888888888888,
+            "recall": 1.0,
+            "f1-score": 0.9411764705882353,
+            "support": 8.0
+          },
+          "Technical": {
+            "precision": 0.7272727272727273,
+            "recall": 1.0,
+            "f1-score": 0.8421052631578947,
+            "support": 8.0
+          },
+          "accuracy": 0.875,
+          "macro avg": {
+            "precision": 0.904040404040404,
+            "recall": 0.875,
+            "f1-score": 0.8714614590775582,
+            "support": 32.0
+          },
+          "weighted avg": {
+            "precision": 0.904040404040404,
+            "recall": 0.875,
+            "f1-score": 0.8714614590775582,
+            "support": 32.0
+          }
+        },
+        "flagged_for_review": 1,
+        "total_samples": 32
+      },
+      "test": {
+        "accuracy": 0.8542,
+        "macro_f1": 0.8465,
+        "confusion_matrix": [
+          [
+            11,
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            11,
+            1,
+            0
+          ],
+          [
+            3,
+            1,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            12
+          ]
+        ],
+        "classification_report": {
+          "Assessment": {
+            "precision": 0.7857142857142857,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.8461538461538461,
+            "support": 12.0
+          },
+          "Attendance": {
+            "precision": 0.9166666666666666,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.9166666666666666,
+            "support": 12.0
+          },
+          "Schedule": {
+            "precision": 0.875,
+            "recall": 0.5833333333333334,
+            "f1-score": 0.7,
+            "support": 12.0
+          },
+          "Technical": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1-score": 0.9230769230769231,
+            "support": 12.0
+          },
+          "accuracy": 0.8541666666666666,
+          "macro avg": {
+            "precision": 0.8586309523809524,
+            "recall": 0.8541666666666666,
+            "f1-score": 0.8464743589743591,
+            "support": 48.0
+          },
+          "weighted avg": {
+            "precision": 0.8586309523809524,
+            "recall": 0.8541666666666666,
+            "f1-score": 0.846474358974359,
+            "support": 48.0
+          }
+        },
+        "flagged_for_review": 3,
+        "total_samples": 48
+      },
+      "history": {
+        "epoch": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "train_loss": [
+          1.2288,
+          0.8698,
+          0.2139,
+          0.0311,
+          0.009,
+          0.007,
+          0.0036,
+          0.0027,
+          0.0023,
+          0.0021
+        ],
+        "val_loss": [
+          1.2717,
+          1.0283,
+          0.5637,
+          0.6203,
+          0.544,
+          0.2851,
+          0.272,
+          0.2889,
+          0.3036,
+          0.315
+        ],
+        "train_acc": [
+          0.75,
+          0.9437,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "val_acc": [
+          0.6562,
+          0.8125,
+          0.8438,
+          0.8438,
+          0.8125,
+          0.9375,
+          0.9062,
+          0.9062,
+          0.875,
+          0.875
+        ]
+      },
+      "epochs": 10,
+      "test_errors": [
+        {
+          "ticket_id": "T009",
+          "message": "Can you confirm the correct timing for our batch",
+          "actual": "Schedule",
+          "predicted": "Assessment",
+          "confidence": 0.8001
+        },
+        {
+          "ticket_id": "T015",
+          "message": "I want to download the record of classes I attended",
+          "actual": "Attendance",
+          "predicted": "Schedule",
+          "confidence": 0.4157
+        },
+        {
+          "ticket_id": "T036",
+          "message": "I want to verify the date of the upcoming workshop",
+          "actual": "Schedule",
+          "predicted": "Assessment",
+          "confidence": 0.4912
+        },
+        {
+          "ticket_id": "T103",
+          "message": "Please clarify which session time is correct",
+          "actual": "Schedule",
+          "predicted": "Attendance",
+          "confidence": 0.8691
+        },
+        {
+          "ticket_id": "T194",
+          "message": "I received conflicting information about the training time",
+          "actual": "Schedule",
+          "predicted": "Assessment",
+          "confidence": 0.7017
+        },
+        {
+          "ticket_id": "T212",
+          "message": "I need guidance on completing an unfinished test",
+          "actual": "Assessment",
+          "predicted": "Technical",
+          "confidence": 0.9792
+        },
+        {
+          "ticket_id": "T229",
+          "message": "Is the weekend workshop still happening as planned",
+          "actual": "Schedule",
+          "predicted": "Technical",
+          "confidence": 0.9193
+        }
+      ]
+    }
+  }
+}
